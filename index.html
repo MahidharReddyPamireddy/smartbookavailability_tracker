@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Attendance Calculator</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          </svg>
+        </div>
+        <div>
+          <h1>Attendance Tracker</h1>
+          <p class="subtitle">Monitor your 75% attendance target with ease</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="saved-badge" id="savedBadge" aria-live="polite">Saved locally</span>
+        <button type="button" class="btn btn-secondary" id="resetBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          Reset
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Grid -->
+    <main class="dashboard">
+      <!-- Left Column: Input Card -->
+      <section class="card input-card" aria-labelledby="inputHeading">
+        <div class="card-header">
+          <h2 id="inputHeading">Class Details</h2>
+          <p>Enter your class counts below. Results update automatically.</p>
+        </div>
+
+        <form id="attendanceForm" class="attendance-form" novalidate>
+          <div class="form-group">
+            <label for="totalClasses">Total Classes Conducted</label>
+            <div class="input-wrapper">
+              <input
+                type="number"
+                id="totalClasses"
+                name="totalClasses"
+                min="0"
+                step="1"
+                inputmode="numeric"
+                placeholder="e.g. 40"
+                autocomplete="off"
+              />
+              <span class="input-unit">classes</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="attendedClasses">Classes Attended</label>
+            <div class="input-wrapper">
+              <input
+                type="number"
+                id="attendedClasses"
+                name="attendedClasses"
+                min="0"
+                step="1"
+                inputmode="numeric"
+                placeholder="e.g. 28"
+                autocomplete="off"
+              />
+              <span class="input-unit">classes</span>
+            </div>
+          </div>
+
+          <!-- Validation message shown when inputs are invalid -->
+          <p class="error-message" id="errorMessage" role="alert" hidden></p>
+
+          <!-- Quick Update Buttons -->
+          <div class="quick-actions">
+            <span class="quick-label">Quick Log Next Class:</span>
+            <div class="quick-buttons">
+              <button type="button" class="btn btn-primary" id="addPresentBtn">
+                +1 Attended
+              </button>
+              <button type="button" class="btn btn-outline" id="addMissedBtn">
+                +1 Missed
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Column: Overview & Metrics -->
+      <section class="card summary-card" aria-labelledby="summaryHeading">
+        <div class="summary-top">
+          <div>
+            <h2 id="summaryHeading">Attendance Overview</h2>
+            <p class="target-note">Minimum required target: <strong>75%</strong></p>
+          </div>
+          <span class="status-pill status-neutral" id="statusBadge">Enter Data</span>
+        </div>
+
+        <!-- Circular Progress Ring -->
+        <div class="progress-section">
+          <div class="progress-ring-container">
+            <svg class="progress-ring" viewBox="0 0 160 160" aria-hidden="true">
+              <circle class="progress-ring-bg" cx="80" cy="80" r="66" />
+              <circle class="progress-ring-fill" id="progressCircle" cx="80" cy="80" r="66" />
+            </svg>
+            <div class="progress-center">
+              <span class="percentage-value" id="percentageDisplay">0%</span>
+              <span class="percentage-label">Current Rate</span>
+            </div>
+          </div>
+
+          <div class="status-message-box" id="statusMessageBox">
+            <h3 id="statusTitle">Ready to Calculate</h3>
+            <p id="statusDescription">
+              Enter your total classes conducted and classes attended to see your 75% eligibility status.
+            </p>
+          </div>
+        </div>
+
+        <!-- Stat Tiles -->
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <span class="stat-label">Classes Needed for 75%</span>
+            <strong class="stat-value" id="classesNeededDisplay">0</strong>
+            <span class="stat-subtext" id="classesNeededHint">Consecutive classes to attend</span>
+          </div>
+
+          <div class="stat-tile">
+            <span class="stat-label">Safe Bunk Allowance</span>
+            <strong class="stat-value" id="safeSkipDisplay">0</strong>
+            <span class="stat-subtext" id="safeSkipHint">Classes you can miss safely</span>
+          </div>
+
+          <div class="stat-tile">
+            <span class="stat-label">Classes Missed</span>
+            <strong class="stat-value" id="missedClassesDisplay">0</strong>
+            <span class="stat-subtext">Total absent classes</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Your attendance numbers are automatically saved in this browser using Local Storage.</p>
+    </footer>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
